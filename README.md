@@ -2,6 +2,13 @@
 
 A student job application assistant built with Next.js, React and PostgreSQL. Students manage their own opportunities, application stages, deadlines, résumé information and reviewed AI feedback. Both local and hosted accounts support server-side AI requests to Groq or OpenAI.
 
+## Project links
+
+- [Live website](https://careertrack-ai-swart.vercel.app/)
+- [GitHub repository](https://github.com/balitorjohnrey/careertrack-ai)
+- [Pull requests](https://github.com/balitorjohnrey/careertrack-ai/pulls)
+- [Contribution and review workflow](CONTRIBUTING.md)
+
 ## Try it on your computer
 
 Install Node.js 22 or newer. From this folder, run the following in PowerShell. Dependencies are already installed in the original workspace.
@@ -38,7 +45,7 @@ For a new project, apply the SQL files in `supabase/migrations` in numbered orde
 1. **Supabase.** Create a project your team controls. In its SQL Editor, run `supabase/migrations/001_careertrack.sql` once on a fresh application database. It creates the five application tables, owner-only read policies, scoped database functions and private operational tables for quotas, reminders and audit events. Enable the Data API with the public schema available. Enable email/password authentication. Set the Auth Site URL to your final HTTPS sign-in page and configure permitted redirects for your deployment. Configure confirmation email delivery for your pilot participants. [Supabase password authentication](https://supabase.com/docs/guides/auth/passwords) · [Email delivery](https://supabase.com/docs/guides/auth/auth-smtp)
 2. **Environment.** Copy `.env.example` to `.env.local` for local integration testing. Enter the project URL and publishable key from Supabase. The server uses the signed-in user's token for each database call. No service-role key is required. [Supabase API keys](https://supabase.com/docs/guides/getting-started/api-keys)
 3. **Live AI.** Set `GROQ_API_KEY` in the server environment to use Groq. Installations using only `OPENAI_API_KEY` continue to use OpenAI. A configured Groq key takes precedence, and a failed request stays with the selected provider. Restart the local server or redeploy after changing variables.
-4. **GitHub and Vercel.** Give the team access to its GitHub repository and connect it to a Vercel project. Choose the Next.js preset, the repository root, and `main` as the production branch. Supply the same environment variable names in Vercel for Preview and Production. Use a separate Supabase project and test key for previews containing test data. Redeploy after setting variables. Review feature changes on a preview before merging into `dev`, then review `dev` for release to `main`. [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
+4. **GitHub and Vercel.** Give the team access to its GitHub repository and connect it to a Vercel project. Choose the Next.js preset, the repository root, and `main` as the production branch. Supply the same environment variable names in Vercel for Preview and Production. Use a separate Supabase project and test key for previews containing test data. Redeploy after setting variables. Create a topic branch for each change and open a pull request targeting `main`. Review the change and its preview, when available, before merging. See the [contribution and review workflow](CONTRIBUTING.md). [Next.js on Vercel](https://vercel.com/docs/frameworks/full-stack/nextjs)
 5. **Administrator.** Have your designated maintainer register and confirm their email. Copy their user UUID from Supabase Authentication. Run the following in the project's SQL Editor with that actual UUID. Their next page load will show Administration.
 
 ```sql
